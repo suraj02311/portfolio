@@ -1,0 +1,505 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Suraj Devidas Dumane | CSE student, AI and ML</title>
+<meta name="description" content="Portfolio of Suraj Devidas Dumane, a CSE student at TKIET, Warananagar, learning AI and machine learning by building small projects.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #EAF0F6;
+    --paper: #F7FAFD;
+    --ink: #0E1A2B;
+    --muted: #44546A;
+    --line: #C3CFDC;
+    --accent: #2B44FF;
+    --accent-ink: #FFFFFF;
+    --warm: #E8590C;
+    --mark: #FFD84D;
+    --radius: 14px;
+    --display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+    --body: "Instrument Sans", "Segoe UI", system-ui, sans-serif;
+    color-scheme: light;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 1.0625rem; line-height: 1.6; -webkit-text-size-adjust: 100%; }
+  a { color: var(--accent); text-underline-offset: 3px; }
+  a:hover { text-decoration-thickness: 2px; }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+  .wrap { width: min(1080px, 100% - 40px); margin-inline: auto; }
+
+  header.site { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+  .bar { display: flex; align-items: center; justify-content: space-between; min-height: 60px; }
+  .brand { font-family: var(--display); font-weight: 800; font-size: 1.25rem; color: var(--ink); text-decoration: none; letter-spacing: -0.01em; }
+  nav ul { list-style: none; display: flex; gap: 4px; margin: 0; padding: 0; }
+  nav a { display: block; padding: 8px 14px; border-radius: 999px; color: var(--ink); text-decoration: none; font-weight: 500; }
+  nav a:hover { background: var(--paper); }
+  nav a[aria-current="true"] { background: var(--ink); color: var(--paper); }
+  .menu-btn { display: none; background: none; border: 1px solid var(--ink); border-radius: 999px; padding: 8px 16px; font: inherit; font-weight: 500; color: var(--ink); cursor: pointer; }
+
+  /* Hero */
+  .hero { padding: clamp(36px, 7vw, 88px) 0 clamp(40px, 7vw, 80px); }
+  .hero-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 5vw, 60px); align-items: center; }
+  h1 { font-family: var(--display); font-weight: 800; line-height: 0.98; letter-spacing: -0.03em; font-size: clamp(3.6rem, 13vw, 7.5rem); margin: 0 0 20px; }
+  .fullname { font-family: var(--display); font-weight: 700; font-size: 1.1rem; margin: -8px 0 14px; color: var(--accent); }
+  .tagline { font-family: var(--display); font-weight: 500; font-size: clamp(1.3rem, 3.2vw, 1.9rem); line-height: 1.25; margin: 0 0 16px; max-width: 22ch; }
+  .intro { color: var(--muted); max-width: 50ch; margin: 0 0 28px; }
+  .btn-row { display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn { display: inline-block; padding: 12px 22px; border-radius: 999px; font-weight: 600; text-decoration: none; border: 2px solid var(--ink); color: var(--ink); background: transparent; font-family: inherit; font-size: 1rem; cursor: pointer; }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+  .btn:hover { transform: translateY(-1px); }
+  .btn.primary:hover { background: #1E34D6; border-color: #1E34D6; }
+
+  /* ML playground */
+  .lab { background: var(--paper); border: 2px solid var(--ink); border-radius: var(--radius); padding: 18px; box-shadow: 8px 8px 0 var(--ink); }
+  .lab h2 { font-size: 1.25rem; margin: 0 0 2px; font-family: var(--display); }
+  .lab p.hint { margin: 0 0 12px; color: var(--muted); font-size: 0.95rem; }
+  #plot { display: block; width: 100%; aspect-ratio: 4 / 3; background: #fff; border: 1.5px solid var(--line); border-radius: 10px; touch-action: manipulation; cursor: crosshair; }
+  .lab-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 12px; }
+  .seg { display: inline-flex; border: 1.5px solid var(--ink); border-radius: 999px; overflow: hidden; }
+  .seg button { border: 0; background: transparent; padding: 7px 14px; font: inherit; font-weight: 600; color: var(--ink); cursor: pointer; display: inline-flex; align-items: center; gap: 7px; }
+  .seg button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+  .dot-a, .dot-b { display: inline-block; width: 12px; height: 12px; background: var(--accent); border-radius: 50%; border: 2px solid #fff; box-shadow: 0 0 0 1px var(--ink); }
+  .dot-b { background: var(--warm); border-radius: 2px; }
+  .mini { border: 1.5px solid var(--ink); background: transparent; border-radius: 999px; padding: 7px 14px; font: inherit; font-weight: 600; color: var(--ink); cursor: pointer; }
+  .mini.go { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .stat { margin: 12px 0 0; font-weight: 600; font-size: 0.95rem; }
+  .stat span { background: var(--mark); padding: 1px 8px; border-radius: 6px; }
+
+  /* Sections */
+  section.block { padding: clamp(44px, 7vw, 84px) 0; border-top: 1px solid var(--line); }
+  h2.title { font-family: var(--display); font-weight: 800; font-size: clamp(2rem, 5vw, 3rem); letter-spacing: -0.02em; line-height: 1.05; margin: 0 0 28px; }
+  .about-grid { display: grid; grid-template-columns: 0.75fr 1.25fr; gap: clamp(24px, 5vw, 64px); align-items: start; }
+  .portrait { margin: 0; position: relative; max-width: 360px; }
+  .portrait .frame { aspect-ratio: 4 / 5; border: 2px solid var(--ink); border-radius: var(--radius); overflow: hidden; background: var(--paper); box-shadow: 8px 8px 0 var(--accent); }
+  .portrait img, .portrait svg { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .portrait .badge { position: absolute; right: -10px; bottom: 26px; background: var(--mark); border: 2px solid var(--ink); border-radius: 999px; padding: 6px 16px; font-family: var(--display); font-weight: 700; transform: rotate(-4deg); }
+  .portrait figcaption { margin-top: 18px; color: var(--muted); font-size: 0.95rem; }
+  .prose p { margin: 0 0 1em; max-width: 62ch; }
+  .facts { list-style: none; padding: 0; margin: 20px 0 0; }
+  .facts li { padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .facts li:first-child { border-top: 1px solid var(--line); }
+  .facts b { display: block; font-family: var(--display); font-size: 0.95rem; color: var(--muted); font-weight: 500; }
+
+  .skill-groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 28px; }
+  .skill-groups h3 { font-family: var(--display); margin: 0 0 10px; font-size: 1.2rem; }
+  .chips { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin: 0; }
+  .chips li { background: var(--paper); border: 1.5px solid var(--ink); border-radius: 8px; padding: 4px 12px; font-weight: 500; }
+
+  /* Roadmap: a real sequence, so steps are numbered */
+  .road { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; counter-reset: step; }
+  .road li { counter-increment: step; background: var(--paper); border: 2px solid var(--ink); border-top-width: 8px; border-radius: var(--radius); padding: 16px 18px 20px; }
+  .road li.now { border-top-color: var(--accent); }
+  .road li.next { border-top-color: var(--warm); }
+  .road li.later { border-top-color: var(--line); }
+  .road li::before { content: counter(step); display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--ink); color: var(--paper); font-family: var(--display); font-weight: 700; margin-bottom: 10px; }
+  .road h3 { font-family: var(--display); font-size: 1.2rem; margin: 0 0 4px; line-height: 1.2; }
+  .road p { margin: 0 0 10px; color: var(--muted); font-size: 0.97rem; }
+  .road .state { display: inline-block; font-weight: 600; font-size: 0.9rem; background: var(--mark); border-radius: 6px; padding: 1px 9px; }
+
+  .project { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: clamp(16px, 4vw, 48px); padding: 28px 0; border-bottom: 1px solid var(--line); align-items: center; }
+  .project:first-of-type { border-top: 1px solid var(--line); }
+  .project .thumb { border: 2px solid var(--ink); border-radius: var(--radius); overflow: hidden; background: var(--paper); aspect-ratio: 16 / 9; margin-bottom: 14px; }
+  .project .thumb svg { display: block; width: 100%; height: 100%; }
+  .project h3 { font-family: var(--display); font-size: 1.5rem; margin: 0 0 2px; letter-spacing: -0.01em; }
+  .project .status { color: var(--muted); font-size: 0.95rem; margin: 0; }
+  .project p.desc { margin: 0 0 12px; max-width: 60ch; }
+  .project .chips { margin-bottom: 12px; }
+  .project .chips li { font-size: 0.9rem; padding: 2px 10px; background: transparent; border-width: 1px; }
+
+  .contact-lead { font-family: var(--display); font-size: clamp(1.4rem, 3.5vw, 2.2rem); line-height: 1.2; max-width: 26ch; margin: 0 0 24px; font-weight: 500; }
+  .links { display: flex; flex-wrap: wrap; gap: 12px; }
+  footer { border-top: 1px solid var(--line); padding: 28px 0 40px; color: var(--muted); font-size: 0.95rem; }
+
+  @media (max-width: 860px) {
+    .hero-grid, .about-grid, .project { grid-template-columns: 1fr; }
+    .lab { box-shadow: 5px 5px 0 var(--ink); }
+    .portrait { max-width: 300px; }
+  }
+  @media (max-width: 720px) {
+    .menu-btn { display: inline-block; }
+    nav { position: absolute; left: 0; right: 0; top: 100%; background: var(--bg); border-bottom: 1px solid var(--line); display: none; }
+    nav.open { display: block; }
+    nav ul { flex-direction: column; padding: 10px 20px 16px; }
+    nav a { padding: 12px 14px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .btn:hover { transform: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap bar">
+    <a class="brand" href="#top" id="brand">Suraj</a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" aria-label="Main">
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#roadmap">Roadmap</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <h1 id="heroName">Suraj</h1>
+        <p class="fullname" id="fullName"></p>
+        <p class="tagline" id="tagline"></p>
+        <p class="intro" id="intro"></p>
+        <div class="btn-row">
+          <a class="btn primary" href="#projects">See my projects</a>
+          <a class="btn" href="#contact">Get in touch</a>
+        </div>
+      </div>
+
+      <div class="lab" role="group" aria-labelledby="labTitle">
+        <h2 id="labTitle">Teach a tiny AI</h2>
+        <p class="hint">Tap the plot to add points, then press Train. A simple model (a perceptron) learns to draw the line between the two groups.</p>
+        <canvas id="plot" role="img" aria-label="Scatter plot of blue circles and orange squares with a line the model has learned to separate them"></canvas>
+        <div class="lab-row">
+          <div class="seg" role="group" aria-label="Class to add">
+            <button type="button" id="clsA" aria-pressed="true"><span class="dot-a"></span>Blue</button>
+            <button type="button" id="clsB" aria-pressed="false"><span class="dot-b"></span>Orange</button>
+          </div>
+          <button type="button" class="mini go" id="trainBtn">Train</button>
+          <button type="button" class="mini" id="newBtn">New data</button>
+          <button type="button" class="mini" id="clearBtn">Clear</button>
+        </div>
+        <p class="stat" id="stat" aria-live="polite"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="about">
+    <div class="wrap about-grid">
+      <figure class="portrait">
+        <div class="frame" id="photoFrame"></div>
+        <span class="badge">AI / ML</span>
+        <figcaption id="photoCaption"></figcaption>
+      </figure>
+      <div>
+        <h2 class="title">About me</h2>
+        <div class="prose" id="aboutText"></div>
+        <ul class="facts" id="facts"></ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="skills">
+    <div class="wrap">
+      <h2 class="title">Skills</h2>
+      <div class="skill-groups" id="skillGroups"></div>
+    </div>
+  </section>
+
+  <section class="block" id="roadmap">
+    <div class="wrap">
+      <h2 class="title">My AI and ML roadmap</h2>
+      <ol class="road" id="roadList"></ol>
+    </div>
+  </section>
+
+  <section class="block" id="projects">
+    <div class="wrap">
+      <h2 class="title">Projects</h2>
+      <div id="projectList"></div>
+    </div>
+  </section>
+
+  <section class="block" id="contact">
+    <div class="wrap">
+      <h2 class="title">Contact</h2>
+      <p class="contact-lead" id="contactLead"></p>
+      <div class="links" id="contactLinks"></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap"><span id="footerText"></span></div>
+</footer>
+
+<script>
+/* ============================================================
+   EDIT THIS BLOCK: all the text on the site comes from here.
+   Leave a link as "" and its button will not be shown.
+   PHOTO: put your picture (for example suraj.jpg) in the same
+   folder as this file, then set photo: "suraj.jpg" below.
+   ============================================================ */
+const SITE = {
+  name: "Suraj",
+  fullName: "Suraj Devidas Dumane",
+  tagline: "Computer Science engineering student getting into AI and machine learning.",
+  intro: "I'm learning how machines learn from data, one small model at a time. Try the playground on this page, then see what I'm building next.",
+
+  photo: "",   // example: "suraj.jpg"
+  photoCaption: "Learning AI by building small things.",
+
+  about: [
+    "I'm a Computer Science and Engineering (CSE) student at TKIET, Warananagar, India, with a growing interest in artificial intelligence and machine learning. I like finding out how a computer can learn a pattern from examples instead of being told the rules.",
+    "Right now I'm building my programming and maths foundation, and turning each new idea into a small project I can show."
+  ],
+  facts: [
+    ["Based in", "Warananagar, Maharashtra, India"],
+    ["Studying", "B.Tech Computer Science and Engineering (CSE)"],
+    ["College", "Tatyasaheb Kore Institute of Engineering and Technology (TKIET), Warananagar"],
+    ["Focus right now", "Python, the maths behind ML, small models"]
+  ],
+
+  skills: [
+    { group: "Building with", items: ["HTML", "CSS", "JavaScript", "Python (learning)"] },
+    { group: "Exploring", items: ["Machine learning basics", "Neural networks", "Data analysis", "Linear algebra and probability"] },
+    { group: "How I work", items: ["Learning by building", "Curious", "Documenting what I learn"] }
+  ],
+
+  roadmap: [
+    { title: "Python and programming basics", note: "Variables, loops, functions and working with data.", state: "now", label: "Learning now" },
+    { title: "Maths for ML", note: "Linear algebra, probability and a little calculus.", state: "next", label: "Up next" },
+    { title: "Machine learning with scikit-learn", note: "Regression, classification and how to test a model.", state: "next", label: "Up next" },
+    { title: "Neural networks", note: "How layers learn, and building a small one from scratch.", state: "later", label: "Later" }
+  ],
+
+  projects: [
+    {
+      title: "Teach a tiny AI",
+      status: "Live on this page",
+      thumb: "scatter",
+      desc: "An interactive machine learning playground. Add points to the plot and a perceptron, one of the simplest learning models, adjusts its line step by step until it separates the two groups.",
+      tags: ["JavaScript", "Canvas", "Machine learning basics"],
+      link: "#top", linkText: "Try it"
+    },
+    {
+      title: "This portfolio",
+      status: "Live",
+      thumb: "browser",
+      desc: "A responsive single-page site written by hand with HTML, CSS and JavaScript. It works on phones, tablets and desktops, supports keyboard navigation and respects reduced-motion settings.",
+      tags: ["HTML", "CSS", "JavaScript", "Responsive"],
+      link: "", linkText: "View source"
+    },
+    {
+      title: "Next project",
+      status: "In progress",
+      thumb: "plan",
+      desc: "Replace this with your next build, such as a house price predictor, a handwritten digit recognizer or a write-up of something you learned.",
+      tags: ["Python", "Planned"],
+      link: "", linkText: ""
+    }
+  ],
+
+  contactLead: "Want to talk about AI, projects or learning together? I'd like to hear from you.",
+  contact: {
+    email: "surajdumane6@gmail.com",
+    phone: "7385171598",   // 10-digit Indian mobile number
+    github: "",     // example: "https://github.com/yourusername"
+    linkedin: ""    // example: "https://www.linkedin.com/in/yourprofile"
+  },
+  footer: "© " + new Date().getFullYear() + " Suraj Devidas Dumane. Built by hand."
+};
+
+/* ---------- Render content ---------- */
+const $ = (id) => document.getElementById(id);
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; };
+
+document.title = SITE.fullName + " | CSE student, AI and ML";
+$("brand").textContent = SITE.name;
+$("heroName").textContent = SITE.name;
+$("fullName").textContent = SITE.fullName;
+$("tagline").textContent = SITE.tagline;
+$("intro").textContent = SITE.intro;
+$("footerText").textContent = SITE.footer;
+$("contactLead").textContent = SITE.contactLead;
+$("photoCaption").textContent = SITE.photoCaption;
+
+/* Portrait: your photo if set, otherwise an illustrated placeholder */
+const avatarSVG = '<svg viewBox="0 0 320 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Illustrated portrait placeholder">' +
+  '<rect width="320" height="400" fill="#DCE5F0"/>' +
+  '<g stroke="#C3CFDC" stroke-width="1.5">' + [60,120,180,240,300].map(x => '<line x1="'+x+'" y1="0" x2="'+x+'" y2="400"/>').join('') + [80,160,240,320].map(y => '<line x1="0" y1="'+y+'" x2="320" y2="'+y+'"/>').join('') + '</g>' +
+  '<g stroke="#2B44FF" stroke-width="2" fill="none" opacity=".55"><path d="M40 90 L110 60 L190 100 L270 55"/><path d="M110 60 L130 140 M190 100 L210 150"/></g>' +
+  '<g fill="#2B44FF"><circle cx="40" cy="90" r="7"/><circle cx="110" cy="60" r="7"/><circle cx="190" cy="100" r="7"/><circle cx="270" cy="55" r="7"/></g>' +
+  '<path d="M40 400 C40 300 100 270 160 270 C220 270 280 300 280 400 Z" fill="#0E1A2B"/>' +
+  '<circle cx="160" cy="195" r="68" fill="#F4C7A1" stroke="#0E1A2B" stroke-width="3"/>' +
+  '<path d="M92 190 C90 120 140 112 168 122 C210 120 232 150 228 190 C214 160 190 150 160 152 C130 152 106 164 92 190 Z" fill="#0E1A2B"/>' +
+  '<circle cx="138" cy="200" r="5" fill="#0E1A2B"/><circle cx="182" cy="200" r="5" fill="#0E1A2B"/>' +
+  '<path d="M140 228 Q160 244 180 228" stroke="#0E1A2B" stroke-width="4" fill="none" stroke-linecap="round"/></svg>';
+const frame = $("photoFrame");
+function showAvatar() { frame.innerHTML = avatarSVG; }
+if (SITE.photo) {
+  const img = new Image(); img.alt = "Portrait of " + SITE.fullName; img.src = SITE.photo;
+  img.onerror = showAvatar; frame.appendChild(img);
+} else { showAvatar(); }
+
+SITE.about.forEach(t => $("aboutText").appendChild(el("p", "", t)));
+SITE.facts.forEach(([k, v]) => {
+  const li = el("li"); li.appendChild(el("b", "", k)); li.appendChild(document.createTextNode(v));
+  $("facts").appendChild(li);
+});
+SITE.skills.forEach(s => {
+  const box = el("div"); box.appendChild(el("h3", "", s.group));
+  const ul = el("ul", "chips"); s.items.forEach(i => ul.appendChild(el("li", "", i)));
+  box.appendChild(ul); $("skillGroups").appendChild(box);
+});
+SITE.roadmap.forEach(r => {
+  const li = el("li", r.state);
+  li.appendChild(el("h3", "", r.title)); li.appendChild(el("p", "", r.note)); li.appendChild(el("span", "state", r.label));
+  $("roadList").appendChild(li);
+});
+
+/* Project thumbnails (inline SVG illustrations) */
+const THUMBS = {
+  scatter: '<svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="320" height="180" fill="#F7FAFD"/><path d="M0 0 L190 0 L90 180 L0 180Z" fill="#2B44FF" opacity=".08"/><path d="M190 0 L320 0 L320 180 L90 180Z" fill="#E8590C" opacity=".08"/><line x1="190" y1="0" x2="90" y2="180" stroke="#0E1A2B" stroke-width="3"/><g fill="#2B44FF" stroke="#fff" stroke-width="2"><circle cx="40" cy="40" r="8"/><circle cx="70" cy="95" r="8"/><circle cx="35" cy="130" r="8"/><circle cx="95" cy="55" r="8"/><circle cx="60" cy="150" r="8"/></g><g fill="#E8590C" stroke="#fff" stroke-width="2"><rect x="215" y="40" width="15" height="15"/><rect x="262" y="82" width="15" height="15"/><rect x="230" y="125" width="15" height="15"/><rect x="278" y="35" width="15" height="15"/><rect x="190" y="95" width="15" height="15"/></g></svg>',
+  browser: '<svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="320" height="180" fill="#EAF0F6"/><rect x="30" y="22" width="260" height="140" rx="10" fill="#fff" stroke="#0E1A2B" stroke-width="3"/><path d="M30 32 a10 10 0 0 1 10 -10 h240 a10 10 0 0 1 10 10 v14 h-260z" fill="#0E1A2B"/><circle cx="46" cy="34" r="4" fill="#FFD84D"/><circle cx="60" cy="34" r="4" fill="#E8590C"/><circle cx="74" cy="34" r="4" fill="#2B44FF"/><rect x="48" y="62" width="110" height="18" rx="4" fill="#0E1A2B"/><rect x="48" y="90" width="150" height="8" rx="4" fill="#C3CFDC"/><rect x="48" y="106" width="120" height="8" rx="4" fill="#C3CFDC"/><rect x="48" y="128" width="54" height="18" rx="9" fill="#2B44FF"/><rect x="200" y="62" width="74" height="84" rx="8" fill="#DCE5F0" stroke="#0E1A2B" stroke-width="2"/></svg>',
+  plan: '<svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="320" height="180" fill="#F7FAFD"/><rect x="40" y="30" width="240" height="120" rx="12" fill="none" stroke="#0E1A2B" stroke-width="3" stroke-dasharray="10 8"/><g stroke="#2B44FF" stroke-width="3" stroke-linecap="round"><line x1="160" y1="70" x2="160" y2="110"/><line x1="140" y1="90" x2="180" y2="90"/></g></svg>'
+};
+SITE.projects.forEach(p => {
+  const row = el("article", "project");
+  const left = el("div");
+  const th = el("div", "thumb"); th.innerHTML = THUMBS[p.thumb] || ""; left.appendChild(th);
+  left.appendChild(el("h3", "", p.title)); left.appendChild(el("p", "status", p.status));
+  const right = el("div"); right.appendChild(el("p", "desc", p.desc));
+  const tags = el("ul", "chips"); p.tags.forEach(t => tags.appendChild(el("li", "", t))); right.appendChild(tags);
+  if (p.link && p.linkText) { const a = el("a", "", p.linkText); a.href = p.link; right.appendChild(a); }
+  row.append(left, right); $("projectList").appendChild(row);
+});
+
+const addLink = (label, href, primary) => {
+  const a = el("a", "btn" + (primary ? " primary" : ""), label); a.href = href;
+  if (href.startsWith("http")) { a.target = "_blank"; a.rel = "noopener noreferrer"; }
+  $("contactLinks").appendChild(a);
+};
+if (SITE.contact.email) addLink("Email me", "mailto:" + SITE.contact.email, true);
+if (SITE.contact.phone) addLink("Call " + SITE.contact.phone.replace(/(\d{5})(\d{5})/, "$1 $2"), "tel:+91" + SITE.contact.phone);
+if (SITE.contact.github) addLink("GitHub", SITE.contact.github);
+if (SITE.contact.linkedin) addLink("LinkedIn", SITE.contact.linkedin);
+
+/* ---------- Mobile menu ---------- */
+const nav = $("nav"), menuBtn = $("menuBtn");
+menuBtn.addEventListener("click", () => {
+  const open = nav.classList.toggle("open");
+  menuBtn.setAttribute("aria-expanded", String(open));
+});
+nav.querySelectorAll("a").forEach(a => a.addEventListener("click", () => {
+  nav.classList.remove("open"); menuBtn.setAttribute("aria-expanded", "false");
+}));
+
+/* ---------- Highlight current section in nav ---------- */
+const links = [...nav.querySelectorAll("a")];
+const targets = links.map(a => document.querySelector(a.getAttribute("href")));
+if ("IntersectionObserver" in window) {
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(en => {
+      if (en.isIntersecting) {
+        links.forEach(l => l.removeAttribute("aria-current"));
+        links[targets.indexOf(en.target)].setAttribute("aria-current", "true");
+      }
+    });
+  }, { rootMargin: "-45% 0px -50% 0px" });
+  targets.forEach(t => t && io.observe(t));
+}
+
+/* ---------- ML playground: a perceptron learning in the browser ---------- */
+(function () {
+  const cv = $("plot"), ctx = cv.getContext("2d");
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const BLUE = "#2B44FF", ORANGE = "#E8590C", INK = "#0E1A2B";
+  let W = 0, H = 0, pts = [], cls = 0, w0 = 0.2, w1 = -0.9, b = 0.15, epoch = 0, timer = null;
+
+  const gauss = () => { let u = 0, v = 0; while (!u) u = Math.random(); v = Math.random(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); };
+  const clamp = (n) => Math.max(-0.94, Math.min(0.94, n));
+  const toPx = (x, y) => [(x + 1) / 2 * W, (1 - (y + 1) / 2) * H];
+  const fromPx = (px, py) => [px / W * 2 - 1, 1 - py / H * 2];
+  const predict = (x, y) => (w0 * x + w1 * y + b) > 0 ? 1 : 0;
+  const accuracy = () => pts.length ? pts.filter(p => predict(p.x, p.y) === p.c).length / pts.length : 0;
+
+  function draw() {
+    if (!W) return;
+    ctx.clearRect(0, 0, W, H);
+    const step = 12;
+    for (let px = 0; px < W; px += step) for (let py = 0; py < H; py += step) {
+      const [x, y] = fromPx(px + step / 2, py + step / 2);
+      ctx.fillStyle = predict(x, y) ? "rgba(232,89,12,.10)" : "rgba(43,68,255,.09)";
+      ctx.fillRect(px, py, step, step);
+    }
+    // decision line: w0*x + w1*y + b = 0
+    ctx.strokeStyle = INK; ctx.lineWidth = 3; ctx.lineCap = "round"; ctx.beginPath();
+    const ends = [];
+    if (Math.abs(w1) > 1e-6) { ends.push([-1, -(b - w0) / w1], [1, -(b + w0) / w1]); }
+    else { ends.push([-b / w0, -1], [-b / w0, 1]); }
+    const a = toPx(...ends[0]), c = toPx(...ends[1]);
+    ctx.moveTo(a[0], a[1]); ctx.lineTo(c[0], c[1]); ctx.stroke();
+    pts.forEach(p => {
+      const [px, py] = toPx(p.x, p.y);
+      ctx.fillStyle = p.c ? ORANGE : BLUE; ctx.strokeStyle = "#fff"; ctx.lineWidth = 2;
+      ctx.beginPath();
+      if (p.c) { ctx.rect(px - 7, py - 7, 14, 14); } else { ctx.arc(px, py, 8, 0, Math.PI * 2); }
+      ctx.fill(); ctx.stroke();
+    });
+  }
+  function status(msg) {
+    const acc = Math.round(accuracy() * 100);
+    $("stat").innerHTML = (msg ? msg + " " : "") + (pts.length ? 'Accuracy <span>' + acc + '%</span> · round ' + epoch : "Add some points to begin.");
+  }
+  function resize() {
+    const r = cv.getBoundingClientRect(), d = window.devicePixelRatio || 1;
+    cv.width = Math.round(r.width * d); cv.height = Math.round(r.height * d);
+    ctx.setTransform(d, 0, 0, d, 0, 0); W = r.width; H = r.height; draw();
+  }
+  function newData() {
+    stop(); pts = [];
+    for (let i = 0; i < 9; i++) {
+      pts.push({ x: clamp(-0.45 + gauss() * 0.2), y: clamp(-0.35 + gauss() * 0.22), c: 0 });
+      pts.push({ x: clamp(0.45 + gauss() * 0.2), y: clamp(0.4 + gauss() * 0.22), c: 1 });
+    }
+    w0 = (Math.random() - .5) * 1.6; w1 = (Math.random() - .5) * 1.6; b = (Math.random() - .5) * .6; epoch = 0;
+    draw(); status();
+  }
+  function round() {
+    const lr = 0.08; let errors = 0;
+    pts.slice().sort(() => Math.random() - .5).forEach(p => {
+      const e = p.c - predict(p.x, p.y);
+      if (e) { errors++; w0 += lr * e * p.x; w1 += lr * e * p.y; b += lr * e; }
+    });
+    epoch++; return errors;
+  }
+  function stop() { if (timer) { clearTimeout(timer); timer = null; } }
+  function train() {
+    stop(); if (!pts.length) return status();
+    const run = () => {
+      const errs = round(); draw();
+      if (errs === 0) { status("Learned it!"); timer = null; return; }
+      if (epoch % 60 === 0) { status("Not cleanly separable by one line."); timer = null; return; }
+      status("Training..."); timer = setTimeout(run, 70);
+    };
+    if (reduce) { let g = 0; while (round() && g++ < 200) {} draw(); status(accuracy() === 1 ? "Learned it!" : "Done."); }
+    else run();
+  }
+  cv.addEventListener("pointerdown", (e) => {
+    const r = cv.getBoundingClientRect(); const [x, y] = fromPx(e.clientX - r.left, e.clientY - r.top);
+    pts.push({ x, y, c: cls }); draw(); status();
+  });
+  const setCls = (c) => { cls = c; $("clsA").setAttribute("aria-pressed", String(c === 0)); $("clsB").setAttribute("aria-pressed", String(c === 1)); };
+  $("clsA").addEventListener("click", () => setCls(0));
+  $("clsB").addEventListener("click", () => setCls(1));
+  $("trainBtn").addEventListener("click", train);
+  $("newBtn").addEventListener("click", () => { newData(); setTimeout(train, 350); });
+  $("clearBtn").addEventListener("click", () => { stop(); pts = []; epoch = 0; draw(); status(); });
+  window.addEventListener("resize", resize);
+
+  resize(); newData();
+  setTimeout(train, 700);   // on load the line snaps into place by itself
+})();
+</script>
+</body>
+</html>
